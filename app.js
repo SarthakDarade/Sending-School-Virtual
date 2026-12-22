@@ -1,105 +1,222 @@
-const STUDENTS = [
-  { roll: 1, name: "Aarav Rajesh Patil" },
-  { roll: 2, name: "Aditi Santosh Kulkarni" },
-  { roll: 3, name: "Aditya Prakash Jadhav" },
-  { roll: 4, name: "Aishwarya Vijay Deshmukh" },
-  { roll: 5, name: "Ajinkya Mahesh Shinde" },
-  { roll: 6, name: "Akshay Ramesh Chavan" },
-  { roll: 7, name: "Amey Milind Joshi" },
-  { roll: 8, name: "Aniket Dattatray Pawar" },
-  { roll: 9, name: "Anjali Suresh Mane" },
-  { roll: 10, name: "Ankita Dilip Sawant" },
-  { roll: 11, name: "Atharva Sandeep Bhosale" },
-  { roll: 12, name: "Ashwini Deepak Salunkhe" },
-  { roll: 13, name: "Bhagyashri Sanjay Gaikwad" },
-  { roll: 14, name: "Chinmay Ravindra Gokhale" },
-  { roll: 15, name: "Deepali Ganesh Kadam" },
-  { roll: 16, name: "Divya Narayan Mohite" },
-  { roll: 17, name: "Ganesh Vitthal Nalawade" },
-  { roll: 18, name: "Gauri Ashok Ghatge" },
-  { roll: 19, name: "Gaurav Mohan Suryawanshi" },
-  { roll: 20, name: "Gayatri Kishor Sutar" },
-  { roll: 21, name: "Harshada Pravin Kumbhar" },
-  { roll: 22, name: "Harshvardhan Vilas Kore" },
-  { roll: 23, name: "Janhavi Hemant Deshpande" },
-  { roll: 24, name: "Kalyani Nitin Magdum" },
-  { roll: 25, name: "Kedar Shrikant Ranade" },
-  { roll: 26, name: "Ketaki Anand Phadke" },
-  { roll: 27, name: "Kiran Baburao Chougule" },
-  { roll: 28, name: "Komal Rajendra Birajdar" },
-  { roll: 29, name: "Madhura Suhas Sathe" },
-  { roll: 30, name: "Mahesh Tukaram Kamble" },
-  { roll: 31, name: "Manasi Vinayak Thorat" },
-  { roll: 32, name: "Mandar Shashikant Shelar" },
-  { roll: 33, name: "Mayur Balkrishna Powar" },
-  { roll: 34, name: "Mayuri Pandurang Nikam" },
-  { roll: 35, name: "Mrunal Pramod Jagtap" },
-  { roll: 36, name: "Mugdha Sudhir Rane" },
-  { roll: 37, name: "Nandini Kiran Dalvi" },
-  { roll: 38, name: "Neha Umesh Tawde" },
-  { roll: 39, name: "Nikhil Subhash Shirke" },
-  { roll: 40, name: "Nikita Balasaheb Lad" },
-  { roll: 41, name: "Nilesh Eknath Gurav" },
-  { roll: 42, name: "Omkar Shivaji Patil" },
-  { roll: 43, name: "Pallavi Dnyaneshwar Mali" },
-  { roll: 44, name: "Pankaj Madhukar Yadav" },
-  { roll: 45, name: "Parth Abhijit Kulkarni" },
-  { roll: 46, name: "Pooja Laxman Jadhav" },
-  { roll: 47, name: "Prachi Sunil Shinde" },
-  { roll: 48, name: "Prajakta Sanjay More" },
-  { roll: 49, name: "Pranav Vivek Deshmukh" },
-  { roll: 50, name: "Pranjal Rajesh Pawar" },
-  { roll: 51, name: "Prasad Chandrakant Mane" },
-  { roll: 52, name: "Prathamesh Ajit Chavan" },
-  { roll: 53, name: "Priyanka Shamrao Sawant" },
-  { roll: 54, name: "Rahul Vasant Bhosale" },
-  { roll: 55, name: "Rasika Mohan Joshi" },
-  { roll: 56, name: "Revati Mahesh Salunkhe" },
-  { roll: 57, name: "Rohan Dilip Gaikwad" },
-  { roll: 58, name: "Rohini Narayan Kadam" },
-  { roll: 59, name: "Rohit Prakash Mohite" },
-  { roll: 60, name: "Rupali Suresh Nalawade" },
-  { roll: 61, name: "Rushikesh Santosh Ghatge" },
-  { roll: 62, name: "Rutuja Ramesh Kore" },
-  { roll: 63, name: "Rutvik Pravin Magdum" },
-  { roll: 64, name: "Sachin Dattatray Powar" },
-  { roll: 65, name: "Sagar Vilas Suryawanshi" },
-  { roll: 66, name: "Sakshi Milind Patil" },
-  { roll: 67, name: "Samruddhi Ashok Chougule" },
-  { roll: 68, name: "Sanika Sandeep Birajdar" },
-  { roll: 69, name: "Sanket Kishor Thorat" },
-  { roll: 70, name: "Saurabh Hemant Shelar" },
-  { roll: 71, name: "Sayali Nitin Nikam" },
-  { roll: 72, name: "Sharayu Anand Jagtap" },
-  { roll: 73, name: "Shravani Suhas Dalvi" },
-  { roll: 74, name: "Shreyas Shrikant Shirke" },
-  { roll: 75, name: "Shruti Rajendra Lad" },
-  { roll: 76, name: "Shubham Baburao Gurav" },
-  { roll: 77, name: "Siddharth Vinayak Tamboli" },
-  { roll: 78, name: "Siddhi Pandurang Mujawar" },
-  { roll: 79, name: "Sneha Shashikant Shaikh" },
-  { roll: 80, name: "Soham Balkrishna Nadaf" },
-  { roll: 81, name: "Sonali Pramod Sutar" },
-  { roll: 82, name: "Sujata Sudhir Kumbhar" },
-  { roll: 83, name: "Suraj Subhash Mali" },
-  { roll: 84, name: "Swapnil Eknath Yadav" },
-  { roll: 85, name: "Swapnali Madhukar Kamble" },
-  { roll: 86, name: "Tanmay Abhijit More" },
-  { roll: 87, name: "Tanvi Laxman Rane" },
-  { roll: 88, name: "Tejas Chandrakant Tawde" },
-  { roll: 89, name: "Tejaswini Ajit Sathe" },
-  { roll: 90, name: "Tushar Vasant Deshpande" },
-  { roll: 91, name: "Vaibhav Shamrao Phadke" },
-  { roll: 92, name: "Vaishnavi Deepak Ranade" },
-  { roll: 93, name: "Varsha Ravindra Gokhale" },
-  { roll: 94, name: "Vedant Ganesh Patil" },
-  { roll: 95, name: "Vikram Shivaji Jadhav" },
-  { roll: 96, name: "Vishal Dnyaneshwar Shinde" },
-  { roll: 97, name: "Vivek Sunil Pawar" },
-  { roll: 98, name: "Yash Sanjay Mane" },
-  { roll: 99, name: "Yogesh Umesh Kulkarni" },
-  { roll: 100, name: "Zoya Salim Mujawar" }
-];
+const ROSTERS = {
+  "Std 10 - Div A": [
+    { roll: 1, name: "Aarav Rajesh Patil" },
+    { roll: 2, name: "Aditi Santosh Kulkarni" },
+    { roll: 3, name: "Aditya Prakash Jadhav" },
+    { roll: 4, name: "Aishwarya Vijay Deshmukh" },
+    { roll: 5, name: "Ajinkya Mahesh Shinde" },
+    { roll: 6, name: "Akshay Ramesh Chavan" },
+    { roll: 7, name: "Amey Milind Joshi" },
+    { roll: 8, name: "Aniket Dattatray Pawar" },
+    { roll: 9, name: "Anjali Suresh Mane" },
+    { roll: 10, name: "Ankita Dilip Sawant" },
+    { roll: 11, name: "Atharva Sandeep Bhosale" },
+    { roll: 12, name: "Ashwini Deepak Salunkhe" },
+    { roll: 13, name: "Bhagyashri Sanjay Gaikwad" },
+    { roll: 14, name: "Chinmay Ravindra Gokhale" },
+    { roll: 15, name: "Deepali Ganesh Kadam" },
+    { roll: 16, name: "Divya Narayan Mohite" },
+    { roll: 17, name: "Ganesh Vitthal Nalawade" },
+    { roll: 18, name: "Gauri Ashok Ghatge" },
+    { roll: 19, name: "Gaurav Mohan Suryawanshi" },
+    { roll: 20, name: "Gayatri Kishor Sutar" },
+    { roll: 21, name: "Harshada Pravin Kumbhar" },
+    { roll: 22, name: "Harshvardhan Vilas Kore" },
+    { roll: 23, name: "Janhavi Hemant Deshpande" },
+    { roll: 24, name: "Kalyani Nitin Magdum" },
+    { roll: 25, name: "Kedar Shrikant Ranade" },
+    { roll: 26, name: "Ketaki Anand Phadke" },
+    { roll: 27, name: "Kiran Baburao Chougule" },
+    { roll: 28, name: "Komal Rajendra Birajdar" },
+    { roll: 29, name: "Madhura Suhas Sathe" },
+    { roll: 30, name: "Mahesh Tukaram Kamble" },
+    { roll: 31, name: "Manasi Vinayak Thorat" },
+    { roll: 32, name: "Mandar Shashikant Shelar" },
+    { roll: 33, name: "Mayur Balkrishna Powar" },
+    { roll: 34, name: "Mayuri Pandurang Nikam" },
+    { roll: 35, name: "Mrunal Pramod Jagtap" },
+    { roll: 36, name: "Mugdha Sudhir Rane" },
+    { roll: 37, name: "Nandini Kiran Dalvi" },
+    { roll: 38, name: "Neha Umesh Tawde" },
+    { roll: 39, name: "Nikhil Subhash Shirke" },
+    { roll: 40, name: "Nikita Balasaheb Lad" },
+    { roll: 41, name: "Nilesh Eknath Gurav" },
+    { roll: 42, name: "Omkar Shivaji Patil" },
+    { roll: 43, name: "Pallavi Dnyaneshwar Mali" },
+    { roll: 44, name: "Pankaj Madhukar Yadav" },
+    { roll: 45, name: "Parth Abhijit Kulkarni" },
+    { roll: 46, name: "Pooja Laxman Jadhav" },
+    { roll: 47, name: "Prachi Sunil Shinde" },
+    { roll: 48, name: "Prajakta Sanjay More" },
+    { roll: 49, name: "Pranav Vivek Deshmukh" },
+    { roll: 50, name: "Pranjal Rajesh Pawar" },
+    { roll: 51, name: "Prasad Chandrakant Mane" },
+    { roll: 52, name: "Prathamesh Ajit Chavan" },
+    { roll: 53, name: "Priyanka Shamrao Sawant" }
+  ],
+  "Std 10 - Div B": [
+    { roll: 1, name: "Rahul Vasant Bhosale" },
+    { roll: 2, name: "Rasika Mohan Joshi" },
+    { roll: 3, name: "Revati Mahesh Salunkhe" },
+    { roll: 4, name: "Rohan Dilip Gaikwad" },
+    { roll: 5, name: "Rohini Narayan Kadam" },
+    { roll: 6, name: "Rohit Prakash Mohite" },
+    { roll: 7, name: "Rupali Suresh Nalawade" },
+    { roll: 8, name: "Rushikesh Santosh Ghatge" },
+    { roll: 9, name: "Rutuja Ramesh Kore" },
+    { roll: 10, name: "Rutvik Pravin Magdum" },
+    { roll: 11, name: "Sachin Dattatray Powar" },
+    { roll: 12, name: "Sagar Vilas Suryawanshi" },
+    { roll: 13, name: "Sakshi Milind Patil" },
+    { roll: 14, name: "Samruddhi Ashok Chougule" },
+    { roll: 15, name: "Sanika Sandeep Birajdar" },
+    { roll: 16, name: "Sanket Kishor Thorat" },
+    { roll: 17, name: "Saurabh Hemant Shelar" },
+    { roll: 18, name: "Sayali Nitin Nikam" },
+    { roll: 19, name: "Sharayu Anand Jagtap" },
+    { roll: 20, name: "Shravani Suhas Dalvi" },
+    { roll: 21, name: "Shreyas Shrikant Shirke" },
+    { roll: 22, name: "Shruti Rajendra Lad" },
+    { roll: 23, name: "Shubham Baburao Gurav" },
+    { roll: 24, name: "Siddharth Vinayak Tamboli" },
+    { roll: 25, name: "Siddhi Pandurang Mujawar" },
+    { roll: 26, name: "Sneha Shashikant Shaikh" },
+    { roll: 27, name: "Soham Balkrishna Nadaf" },
+    { roll: 28, name: "Sonali Pramod Sutar" },
+    { roll: 29, name: "Sujata Sudhir Kumbhar" },
+    { roll: 30, name: "Suraj Subhash Mali" },
+    { roll: 31, name: "Swapnil Eknath Yadav" },
+    { roll: 32, name: "Swapnali Madhukar Kamble" },
+    { roll: 33, name: "Tanmay Abhijit More" },
+    { roll: 34, name: "Tanvi Laxman Rane" },
+    { roll: 35, name: "Tejas Chandrakant Tawde" },
+    { roll: 36, name: "Tejaswini Ajit Sathe" },
+    { roll: 37, name: "Tushar Vasant Deshpande" },
+    { roll: 38, name: "Vaibhav Shamrao Phadke" },
+    { roll: 39, name: "Vaishnavi Deepak Ranade" },
+    { roll: 40, name: "Varsha Ravindra Gokhale" },
+    { roll: 41, name: "Vedant Ganesh Patil" },
+    { roll: 42, name: "Vikram Shivaji Jadhav" },
+    { roll: 43, name: "Vishal Dnyaneshwar Shinde" },
+    { roll: 44, name: "Vivek Sunil Pawar" },
+    { roll: 45, name: "Yash Sanjay Mane" },
+    { roll: 46, name: "Yogesh Umesh Kulkarni" },
+    { roll: 47, name: "Zoya Salim Mujawar" },
+    { roll: 48, name: "Abhishek Narayan Patil" },
+    { roll: 49, name: "Adwait Prakash Deshmukh" },
+    { roll: 50, name: "Akanksha Suresh Chavan" },
+    { roll: 51, name: "Amruta Ramesh Joshi" },
+    { roll: 52, name: "Aniruddha Mahesh Sawant" }
+  ],
+  "Std 9 - Div A": [
+    { roll: 1, name: "Anushka Vijay Bhosale" },
+    { roll: 2, name: "Apurva Milind Salunkhe" },
+    { roll: 3, name: "Arjun Dattatray Gaikwad" },
+    { roll: 4, name: "Aryan Sandeep Kadam" },
+    { roll: 5, name: "Asmita Dilip Mohite" },
+    { roll: 6, name: "Avdhut Deepak Nalawade" },
+    { roll: 7, name: "Bhavesh Sanjay Ghatge" },
+    { roll: 8, name: "Chaitanya Ravindra Suryawanshi" },
+    { roll: 9, name: "Charvi Ganesh Sutar" },
+    { roll: 10, name: "Darshan Vitthal Kumbhar" },
+    { roll: 11, name: "Devika Ashok Kore" },
+    { roll: 12, name: "Dhanashri Mohan Magdum" },
+    { roll: 13, name: "Dhiraj Kishor Chougule" },
+    { roll: 14, name: "Esha Pravin Birajdar" },
+    { roll: 15, name: "Gargi Vilas Thorat" },
+    { roll: 16, name: "Girish Hemant Shelar" },
+    { roll: 17, name: "Harish Nitin Powar" },
+    { roll: 18, name: "Himani Shrikant Nikam" },
+    { roll: 19, name: "Hrishikesh Anand Jagtap" },
+    { roll: 20, name: "Isha Baburao Rane" },
+    { roll: 21, name: "Jatin Rajendra Dalvi" },
+    { roll: 22, name: "Jui Suhas Tawde" },
+    { roll: 23, name: "Kaustubh Tukaram Shirke" },
+    { roll: 24, name: "Kaveri Vinayak Lad" },
+    { roll: 25, name: "Khushi Shashikant Gurav" },
+    { roll: 26, name: "Kshitij Balkrishna Mali" },
+    { roll: 27, name: "Lavanya Pandurang Yadav" },
+    { roll: 28, name: "Lokesh Pramod Kamble" },
+    { roll: 29, name: "Maitreyi Sudhir More" },
+    { roll: 30, name: "Malhar Kiran Sathe" },
+    { roll: 31, name: "Manav Umesh Deshpande" },
+    { roll: 32, name: "Meera Subhash Phadke" },
+    { roll: 33, name: "Mihir Balasaheb Ranade" },
+    { roll: 34, name: "Monali Eknath Gokhale" },
+    { roll: 35, name: "Nakul Shivaji Patil" },
+    { roll: 36, name: "Namrata Dnyaneshwar Kulkarni" },
+    { roll: 37, name: "Neeraj Madhukar Jadhav" },
+    { roll: 38, name: "Nidhi Abhijit Deshmukh" },
+    { roll: 39, name: "Niranjan Laxman Shinde" },
+    { roll: 40, name: "Nisha Sunil Chavan" },
+    { roll: 41, name: "Ojas Sanjay Joshi" },
+    { roll: 42, name: "Omprakash Vivek Pawar" },
+    { roll: 43, name: "Padma Rajesh Mane" },
+    { roll: 44, name: "Palak Chandrakant Sawant" },
+    { roll: 45, name: "Piyush Ajit Bhosale" },
+    { roll: 46, name: "Pradnya Shamrao Salunkhe" },
+    { roll: 47, name: "Prajwal Vasant Gaikwad" },
+    { roll: 48, name: "Pranali Mohan Kadam" },
+    { roll: 49, name: "Pratik Mahesh Mohite" },
+    { roll: 50, name: "Purva Dilip Nalawade" },
+    { roll: 51, name: "Radhika Narayan Ghatge" },
+    { roll: 52, name: "Raghav Prakash Suryawanshi" }
+  ],
+  "Std 9 - Div B": [
+    { roll: 1, name: "Rajat Suresh Sutar" },
+    { roll: 2, name: "Rakshanda Santosh Kumbhar" },
+    { roll: 3, name: "Rameshwar Ramesh Kore" },
+    { roll: 4, name: "Rashmi Pravin Magdum" },
+    { roll: 5, name: "Rhea Dattatray Chougule" },
+    { roll: 6, name: "Riddhi Vilas Birajdar" },
+    { roll: 7, name: "Rishabh Milind Thorat" },
+    { roll: 8, name: "Riya Ashok Shelar" },
+    { roll: 9, name: "Ruchita Sandeep Powar" },
+    { roll: 10, name: "Rugved Kishor Nikam" },
+    { roll: 11, name: "Saanvi Hemant Jagtap" },
+    { roll: 12, name: "Sahil Nitin Rane" },
+    { roll: 13, name: "Saloni Anand Dalvi" },
+    { roll: 14, name: "Samarth Suhas Tawde" },
+    { roll: 15, name: "Sameer Shrikant Shirke" },
+    { roll: 16, name: "Sanchita Rajendra Lad" },
+    { roll: 17, name: "Sanskar Baburao Gurav" },
+    { roll: 18, name: "Sarthak Vinayak Mali" },
+    { roll: 19, name: "Sejal Pandurang Yadav" },
+    { roll: 20, name: "Shailesh Shashikant Kamble" },
+    { roll: 21, name: "Shalmali Balkrishna More" },
+    { roll: 22, name: "Shardul Pramod Sathe" },
+    { roll: 23, name: "Shifa Imran Shaikh" },
+    { roll: 24, name: "Shivam Sudhir Deshpande" },
+    { roll: 25, name: "Shivani Subhash Phadke" },
+    { roll: 26, name: "Shlok Eknath Ranade" },
+    { roll: 27, name: "Shreya Madhukar Gokhale" },
+    { roll: 28, name: "Shubhangi Abhijit Patil" },
+    { roll: 29, name: "Sohail Aslam Tamboli" },
+    { roll: 30, name: "Srushti Laxman Kulkarni" },
+    { roll: 31, name: "Sumit Chandrakant Jadhav" },
+    { roll: 32, name: "Supriya Ajit Deshmukh" },
+    { roll: 33, name: "Suyash Vasant Shinde" },
+    { roll: 34, name: "Swara Shamrao Chavan" },
+    { roll: 35, name: "Tanishq Deepak Joshi" },
+    { roll: 36, name: "Tanushri Ravindra Pawar" },
+    { roll: 37, name: "Tarun Ganesh Mane" },
+    { roll: 38, name: "Trisha Shivaji Sawant" },
+    { roll: 39, name: "Uday Dnyaneshwar Bhosale" },
+    { roll: 40, name: "Urvi Sunil Salunkhe" },
+    { roll: 41, name: "Utkarsh Sanjay Gaikwad" },
+    { roll: 42, name: "Vansh Umesh Kadam" },
+    { roll: 43, name: "Vedika Prakash Mohite" },
+    { roll: 44, name: "Veeraj Mahesh Nalawade" },
+    { roll: 45, name: "Vidya Ramesh Ghatge" },
+    { roll: 46, name: "Vighnesh Milind Suryawanshi" },
+    { roll: 47, name: "Vinita Santosh Sutar" },
+    { roll: 48, name: "Viraj Vijay Kumbhar" },
+    { roll: 49, name: "Vrushali Dilip Kore" },
+    { roll: 50, name: "Yashoda Sandeep Magdum" },
+    { roll: 51, name: "Yuvraj Ashok Chougule" },
+    { roll: 52, name: "Zaid Yusuf Nadaf" }
+  ]
+};
 
 const state = {
   marks: {},
@@ -128,6 +245,9 @@ const els = {
   emptyState: document.getElementById("emptyState"),
   bottomSummaryText: document.getElementById("bottomSummaryText"),
   openReportBtn: document.getElementById("openReportBtn"),
+  syncStatus: document.getElementById("syncStatus"),
+  syncText: document.getElementById("syncText"),
+  syncNowBtn: document.getElementById("syncNowBtn"),
   reportModal: document.getElementById("reportModal"),
   closeModalBtn: document.getElementById("closeModalBtn"),
   modalMeta: document.getElementById("modalMeta"),
@@ -147,6 +267,127 @@ const els = {
 };
 
 let toastTimer = null;
+let syncTimer = null;
+const QUEUE_KEY = "ssv-sync-queue";
+
+function getActiveStudents() {
+  return ROSTERS[els.classSelect.value] || [];
+}
+
+function loadQueue() {
+  try {
+    const raw = localStorage.getItem(QUEUE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveQueue(queue) {
+  try {
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function isSlowNetwork() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!conn) return false;
+  return conn.effectiveType === "slow-2g" || conn.effectiveType === "2g" || conn.effectiveType === "3g";
+}
+
+function updateSyncUI(syncing = false) {
+  const queue = loadQueue();
+  const online = navigator.onLine;
+
+  els.syncStatus.classList.remove("is-offline", "is-syncing");
+
+  if (syncing) {
+    els.syncStatus.classList.add("is-syncing");
+    els.syncText.textContent = `Syncing ${queue.length} queued...`;
+    els.syncNowBtn.classList.add("hidden");
+    return;
+  }
+
+  if (!online) {
+    els.syncStatus.classList.add("is-offline");
+    els.syncText.textContent =
+      queue.length > 0 ? `Offline · ${queue.length} queued` : "Offline · Saved locally";
+    els.syncNowBtn.classList.add("hidden");
+    return;
+  }
+
+  if (queue.length > 0) {
+    els.syncStatus.classList.add("is-offline");
+    els.syncText.textContent = isSlowNetwork()
+      ? `Slow 3G · ${queue.length} queued`
+      : `Online · ${queue.length} pending sync`;
+    els.syncNowBtn.classList.remove("hidden");
+    return;
+  }
+
+  els.syncText.textContent = isSlowNetwork() ? "Slow 3G · Synced" : "Online · Synced";
+  els.syncNowBtn.classList.add("hidden");
+}
+
+function queueCurrentSession() {
+  const queue = loadQueue();
+  const key = storageKey();
+  const payload = {
+    key,
+    className: els.classSelect.value,
+    date: els.dateInput.value,
+    marks: { ...state.marks },
+    updatedAt: new Date().toISOString()
+  };
+
+  const existingIndex = queue.findIndex((item) => item.key === key);
+  if (existingIndex >= 0) {
+    queue[existingIndex] = payload;
+  } else {
+    queue.push(payload);
+  }
+
+  saveQueue(queue);
+  updateSyncUI();
+
+  if (navigator.onLine) {
+    scheduleSync(isSlowNetwork() ? 1800 : 350);
+  }
+}
+
+function scheduleSync(delayMs = 400) {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(flushSyncQueue, delayMs);
+}
+
+function flushSyncQueue() {
+  if (!navigator.onLine) {
+    updateSyncUI(false);
+    return;
+  }
+
+  const queue = loadQueue();
+  if (queue.length === 0) {
+    updateSyncUI(false);
+    return;
+  }
+
+  updateSyncUI(true);
+  const simulatedDelay = isSlowNetwork() ? 1600 : 550;
+
+  setTimeout(() => {
+    if (!navigator.onLine) {
+      updateSyncUI(false);
+      return;
+    }
+    const syncedCount = loadQueue().length;
+    saveQueue([]);
+    updateSyncUI(false);
+    showToast(`Synced ${syncedCount} queued attendance record(s).`);
+  }, simulatedDelay);
+}
 
 function todayISO() {
   const now = new Date();
@@ -176,11 +417,12 @@ function saveMarks() {
 }
 
 function getSummary() {
+  const activeStudents = getActiveStudents();
   let present = 0;
   let absent = 0;
   const absentStudents = [];
 
-  for (const student of STUDENTS) {
+  for (const student of activeStudents) {
     const mark = state.marks[student.roll];
     if (mark === "present") {
       present++;
@@ -190,7 +432,7 @@ function getSummary() {
     }
   }
 
-  const total = STUDENTS.length;
+  const total = activeStudents.length;
   const pending = total - present - absent;
   const marked = present + absent;
   const percent = marked > 0 ? ((present / total) * 100).toFixed(1) : "0.0";
@@ -221,7 +463,7 @@ function updateStats() {
 function getVisibleStudents() {
   const q = state.search.trim().toLowerCase();
 
-  return STUDENTS.filter((student) => {
+  return getActiveStudents().filter((student) => {
     const mark = state.marks[student.roll] || "pending";
     if (state.filter !== "all" && mark !== state.filter) {
       return false;
@@ -395,6 +637,7 @@ function bindEvents() {
     }
 
     saveMarks();
+    queueCurrentSession();
     updateStats();
     renderRoster();
   });
@@ -414,7 +657,7 @@ function bindEvents() {
 
   els.markRemainingBtn.addEventListener("click", () => {
     let changed = 0;
-    for (const student of STUDENTS) {
+    for (const student of getActiveStudents()) {
       if (!state.marks[student.roll]) {
         state.marks[student.roll] = "present";
         changed++;
@@ -425,6 +668,7 @@ function bindEvents() {
       return;
     }
     saveMarks();
+    queueCurrentSession();
     updateStats();
     renderRoster();
     showToast(`Marked ${changed} remaining student(s) as Present.`);
@@ -434,6 +678,7 @@ function bindEvents() {
     if (Object.keys(state.marks).length === 0) return;
     state.marks = {};
     saveMarks();
+    queueCurrentSession();
     updateStats();
     renderRoster();
     showToast("Attendance cleared for this session.");
@@ -446,6 +691,25 @@ function bindEvents() {
       renderRoster();
     });
   });
+
+  els.syncNowBtn.addEventListener("click", flushSyncQueue);
+
+  window.addEventListener("offline", () => {
+    updateSyncUI(false);
+    showToast("You are offline. Changes will be queued locally.");
+  });
+
+  window.addEventListener("online", () => {
+    updateSyncUI(false);
+    if (loadQueue().length > 0) {
+      scheduleSync(350);
+    }
+  });
+
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn) {
+    conn.addEventListener("change", () => updateSyncUI(false));
+  }
 
   els.openReportBtn.addEventListener("click", openReportModal);
   els.closeModalBtn.addEventListener("click", closeReportModal);
@@ -479,7 +743,11 @@ function init() {
   loadSavedMarks();
   updateStats();
   renderRoster();
+  updateSyncUI(false);
   bindEvents();
+  if (navigator.onLine && loadQueue().length > 0) {
+    scheduleSync(500);
+  }
 }
 
 init();
