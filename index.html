@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Attendance — Shri Shahu Vidyalaya, Kolhapur</title>
+  <title>Daily Attendance — The New High school & Junior College, Kolhapur</title>
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23254edb'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='26'>SSV</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,11 +17,19 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">SSV</div>
-        <div>
-          <h1>The New High School & Junior College, Kolhapur</h1>
-          <p class="subtitle">Daily Class Attendance Register</p>
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SSV</div>
+          <div>
+            <h1>The New High School & Junior College, Kolhapur</h1>
+            <p class="subtitle">Daily Class Attendance Register</p>
+          </div>
+        </div>
+
+        <div class="sync-status" id="syncStatus" aria-live="polite">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Online</span>
+          <button type="button" class="sync-now-btn hidden" id="syncNowBtn">Sync now</button>
         </div>
       </div>
 
@@ -29,10 +37,10 @@
         <label class="field">
           <span>Class</span>
           <select id="classSelect">
-            <option value="Std 10 - Div A">Std 10 - Div A</option>
-            <option value="Std 10 - Div B">Std 10 - Div B</option>
-            <option value="Std 9 - Div A">Std 9 - Div A</option>
-            <option value="Std 9 - Div B">Std 9 - Div B</option>
+            <option value="Std 10 - Div A">Std 10 - Div A (53)</option>
+            <option value="Std 10 - Div B">Std 10 - Div B (52)</option>
+            <option value="Std 9 - Div A">Std 9 - Div A (52)</option>
+            <option value="Std 9 - Div B">Std 9 - Div B (52)</option>
           </select>
         </label>
 
@@ -57,7 +65,7 @@
     <section class="stats-grid" aria-label="Attendance Summary">
       <div class="stat-card">
         <span class="stat-label">Total Students</span>
-        <strong class="stat-value" id="totalCount">100</strong>
+        <strong class="stat-value" id="totalCount">53</strong>
       </div>
       <div class="stat-card stat-present">
         <span class="stat-label">Present</span>
@@ -69,7 +77,7 @@
       </div>
       <div class="stat-card stat-pending">
         <span class="stat-label">Unmarked</span>
-        <strong class="stat-value" id="pendingCount">100</strong>
+        <strong class="stat-value" id="pendingCount">53</strong>
       </div>
     </section>
 
